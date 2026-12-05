@@ -144,7 +144,7 @@ export default function MediaLibrary() {
             <div key={m.id} className="media-item">
               <div className="media-item-preview" onClick={() => setPreview(m)}>
                 {m.type === 'image' && <img src={thumbUrl(m.url, 300)} alt="" loading="lazy" />}
-                {m.type === 'video' && <video src={videoUrl(m.url)} muted />}
+                {m.type === 'video' && <video src={videoUrl(m.url)} muted playsInline preload="metadata" />}
                 {m.type === 'audio' && <div className="media-audio-icon">🎵</div>}
               </div>
               <div className="media-item-info">
@@ -166,7 +166,7 @@ export default function MediaLibrary() {
           <div className="media-preview-modal" onClick={(e) => e.stopPropagation()}>
             <button className="media-preview-close" onClick={() => setPreview(null)}>✕</button>
             {preview.type === 'image' && <img src={fullUrl(preview.url, 1080)} alt="" />}
-            {preview.type === 'video' && <video src={videoUrl(preview.url)} controls autoPlay />}
+            {preview.type === 'video' && <video key={preview.url} src={videoUrl(preview.url)} controls playsInline preload="metadata" onError={() => alert("Video haichezeki. Hakiki URL, storage, na format ya MP4/H.264.")} />}
             {preview.type === 'audio' && <audio src={audioUrl(preview.url)} controls autoPlay />}
             <div className="media-preview-url">
               <code>{preview.url}</code>
