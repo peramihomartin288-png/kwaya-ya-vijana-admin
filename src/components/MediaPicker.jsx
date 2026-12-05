@@ -120,7 +120,7 @@ export default function MediaPicker({
 
     // Kama ni Video (Cloudinary au nyingine)
     if (type === 'video') {
-      return <video src={videoUrl(value)} controls />;
+      return <video key={value} src={videoUrl(value)} controls playsInline preload="metadata" style={{ display: "block", width: "100%", maxHeight: 360, background: "#111" }} onError={() => setError("Video haichezeki. Hakiki URL na format ya MP4/H.264.")}>Browser yako haiungi mkono video hii.</video>;
     }
 
     // Kama ni Audio
