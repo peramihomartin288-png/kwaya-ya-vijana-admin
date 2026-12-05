@@ -69,7 +69,7 @@ export function fullUrl(url, size = 1080) {
 export function videoUrl(url) {
   if (!url) return "";
   if (!url.includes("res.cloudinary.com")) return url;
-  return url.replace("/upload/", "/upload/w_720,q_auto,f_auto,vc_auto,ac_auto/");
+  return url.replace("/upload/", "/upload/f_mp4,vc_h264,ac_aac,q_auto/");
 }
 export function audioUrl(url) {
   if (!url) return "";
